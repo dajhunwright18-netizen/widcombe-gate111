@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Widcombe Gate</title>
+  <link id="favicon-link" rel="icon" type="image/svg+xml" />
+  <link id="apple-icon-link" rel="apple-touch-icon" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0d0f12;
+      --surface-2: #16191f;
+      --border: #262b34;
+      --text: #f4f6f8;
+      --muted: #98a2b3;
+      --accent: #ffffff;
+      --green: #12b76a;
+      --green-bg: rgba(18, 183, 106, 0.25);
+      --red: #f04438;
+      --red-bg: rgba(240, 68, 56, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 104px;
+    }
+
+    @keyframes flashGreen {
+      0% { background: rgba(18, 183, 106, 0.65); transform: scale(1.01); }
+      100% { background: var(--green-bg); transform: scale(1); }
+    }
+
+    @keyframes flashRed {
+      0% { background: rgba(240, 68, 56, 0.65); transform: scale(1.01); }
+      100% { background: var(--red-bg); transform: scale(1); }
+    }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .w-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .w-badge svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 14px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #000000;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn-small {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-danger {
+      background: var(--red-bg);
+      color: #fda29b;
+      border-color: rgba(240, 68, 56, 0.4);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: #128c7e;
+      color: #ffffff;
+      border-color: #128c7e;
+      margin-top: 8px;
+    }
+
+    .demo-stack {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .tab-btn.active {
+      background: var(--text);
+      color: #000000;
+      border-color: var(--text);
+    }
+
+    .status-banner {
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      border: 2px solid transparent;
+    }
+
+    .status-approved {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #ecfdf3;
+      animation: flashGreen 0.45s ease;
+    }
+
+    .status-denied {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fef3f2;
+      animation: flashRed 0.45s ease;
+    }
+
+    .pin-display {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+      padding-bottom: 16px;
+    }
+
+    .key-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 15px 10px;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .unit-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="w-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4.5 7.5L9.8 24.5H13.4L16 14.8L18.6 24.5H22.2L27.5 7.5H23.7L20.3 19.3L17.6 9.5H14.4L11.7 19.3L8.3 7.5H4.5Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Widcombe Gate</div>
+          <div id="header-role-sub" class="brand-sub">Visitor &amp; Event Pass System</div>
+        </div>
+      </div>
+      <button id="logout-btn" class="btn-secondary btn-small hidden" onclick="logout()">Log Out</button>
+    </header>
+
+    <!-- AUTH & SIGN-UP VIEW -->
+    <section id="auth-view">
+      <div class="tabs">
+        <button id="auth-tab-signin" class="tab-btn active" onclick="switchAuthTab('signin')">Sign In</button>
+        <button id="auth-tab-resident" class="tab-btn" onclick="switchAuthTab('resident')">Resident Sign Up</button>
+        <button id="auth-tab-guard" class="tab-btn" onclick="switchAuthTab('guard')">Guard Sign Up</button>
+      </div>
+
+      <!-- Sign In -->
+      <div id="signin-panel" class="card">
+        <h2 class="card-title">Sign In</h2>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" placeholder="admin@widcombe.com" />
+
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" placeholder="Enter password" />
+
+        <button class="btn-primary" onclick="handleLogin()">Sign In</button>
+        <div id="login-error" class="status-banner status-denied hidden"></div>
+
+        <div style="margin-top: 14px;" class="muted">
+          Initial Credentials:<br />
+          • Admin One-Time Login: <code>admin@widcombe.com</code> / <code>TEMP-W2026</code> (prompts to set new password)<br />
+          • Resident Test: <code>unit14@widcombe.com</code> / <code>1234</code><br />
+          • Guard Test: <code>guard@widcombe.com</code> / <code>1234</code>
+        </div>
+
+        <div style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;">
+          <div class="muted" style="margin-bottom: 8px;">Quick Demo Shortcuts:</div>
+          <div class="demo-stack">
+            <button class="btn-secondary btn-small" onclick="demoLogin('resident', 14)">Demo: Resident (Unit 14)</button>
+            <button class="btn-secondary btn-small" onclick="demoLogin('guard', null)">Demo: Gate Guard</button>
+            <button class="btn-secondary btn-small" onclick="demoLogin('admin', null)">Demo: Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resident Sign Up -->
+      <div id="signup-resident-panel" class="card hidden">
+        <h2 class="card-title">Resident Registration</h2>
+        <div class="muted" style="margin-bottom: 10px;">Creates a resident account tied to your assigned unit.</div>
+
+        <label for="res-name">Full Name</label>
+        <input id="res-name" type="text" placeholder="e.g., Dajhun Wright" />
+
+        <label for="res-unit">Unit Number (1–40)</label>
+        <input id="res-unit" type="number" min="1" max="40" value="14" />
+
+        <label for="res-email">Email</label>
+        <input id="res-email" type="email" placeholder="resident@widcombe.com" />
+
+        <label for="res-password">Create Password</label>
+        <input id="res-password" type="password" placeholder="Minimum 4 characters" />
+
+        <button class="btn-primary" onclick="registerResident()">Register Resident Account</button>
+        <div id="res-signup-msg" class="status-banner hidden"></div>
+      </div>
+
+      <!-- Guard Sign Up (Guard Name Only) -->
+      <div id="signup-guard-panel" class="card hidden">
+        <h2 class="card-title">Security Guard Registration</h2>
+        <div class="muted" style="margin-bottom: 10px;">Creates a gate security account using your guard name.</div>
+
+        <label for="grd-name">Guard Name</label>
+        <input id="grd-name" type="text" placeholder="e.g., Djay" />
+
+        <label for="grd-email">Email</label>
+        <input id="grd-email" type="email" placeholder="guard2@widcombe.com" />
+
+        <label for="grd-password">Create Password</label>
+        <input id="grd-password" type="password" placeholder="Minimum 4 characters" />
+
+        <button class="btn-primary" onclick="registerGuard()">Register Guard Account</button>
+        <div id="grd-signup-msg" class="status-banner hidden"></div>
+      </div>
+    </section>
+
+    <!-- FORCE PASSWORD CHANGE VIEW -->
+    <section id="force-password-view" class="card hidden">
+      <h2 class="card-title">Set Your Permanent Admin Password</h2>
+      <div class="muted" style="margin-bottom: 12px;">
+        You signed in using the one-time temporary password. Set a new password now to unlock the full Admin Portal.
+      </div>
+      <label for="new-admin-pass">New Password</label>
+      <input id="new-admin-pass" type="password" placeholder="Enter new password" />
+
+      <label for="confirm-admin-pass">Confirm New Password</label>
+      <input id="confirm-admin-pass" type="password" placeholder="Re-enter new password" />
+
+      <button class="btn-primary" onclick="completeOneTimePasswordChange()">Save Password &amp; Open Admin Portal</button>
+      <div id="pw-change-error" class="status-banner status-denied hidden"></div>
+    </section>
+
+    <!-- RESIDENT PORTAL (No Revoke Button) -->
+    <section id="resident-view" class="hidden">
+      <div class="tabs">
+        <button id="res-tab-create" class="tab-btn active" onclick="switchResidentTab('create')">Create Pass</button>
+        <button id="res-tab-passes" class="tab-btn" onclick="switchResidentTab('passes')">My Passes</button>
+      </div>
+
+      <div id="resident-create-panel" class="card">
+        <div class="row-between" style="margin-bottom: 12px;">
+          <h2 class="card-title" style="margin: 0;">Create Gate Pass</h2>
+          <span id="resident-unit-pill" class="pill">Unit 14</span>
+        </div>
+
+        <label for="pass-type">Pass Type</label>
+        <select id="pass-type" onchange="togglePassFields()">
+          <option value="single">Single Visitor Pass</option>
+          <option value="event">Event / Party Pass (Up to 50 Guests)</option>
+        </select>
+
+        <div id="single-pass-fields">
+          <label for="visitor-name">Visitor Name</label>
+          <input id="visitor-name" type="text" placeholder="e.g., Shamane" />
+
+          <label for="visitor-plate">License Plate</label>
+          <input id="visitor-plate" type="text" placeholder="e.g., 4521 JK" />
+
+          <label for="expiry-window">Expiry Window</label>
+          <select id="expiry-window">
+            <option value="4h">4 Hours</option>
+            <option value="24h" selected>24 Hours</option>
+            <option value="single_entry">Single Entry</option>
+          </select>
+        </div>
+
+        <div id="event-pass-fields" class="hidden">
+          <label for="event-name">Event / Party Name</label>
+          <input id="event-name" type="text" placeholder="e.g., Estate Gathering" />
+
+          <label for="guest-cap">Max Guest Cap (Max 50)</label>
+          <input id="guest-cap" type="number" min="1" max="50" value="50" />
+
+          <label for="event-expiry-hours">Active Duration (Hours)</label>
+          <select id="event-expiry-hours">
+            <option value="6">6 Hours</option>
+            <option value="12" selected>12 Hours</option>
+            <option value="24">24 Hours</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="createPass()">Generate 6-Digit PIN</button>
+        <div id="pass-created-card" class="status-banner status-approved hidden"></div>
+      </div>
+
+      <div id="resident-passes-panel" class="card hidden">
+        <h2 class="card-title">My Unit Passes</h2>
+        <div id="resident-passes-list"></div>
+      </div>
+    </section>
+
+    <!-- GATE GUARD PORTAL (Auto-Verify + Guard Revoke Controls) -->
+    <section id="guard-view" class="hidden">
+      <div class="tabs">
+        <button id="guard-tab-terminal" class="tab-btn active" onclick="switchGuardTab('terminal')">Guard Terminal</button>
+        <button id="guard-tab-passes" class="tab-btn" onclick="switchGuardTab('passes')">Passes</button>
+        <button id="guard-tab-log" class="tab-btn" onclick="switchGuardTab('log')">Active Gate Log</button>
+      </div>
+
+      <div id="guard-terminal-panel" class="card">
+        <div class="row-between" style="margin-bottom: 10px;">
+          <h2 class="card-title" style="margin: 0;">Auto-Verify PIN or Plate</h2>
+          <button id="plate-mode-btn" class="btn-secondary btn-small" onclick="togglePlateMode()">Plate / Text Mode</button>
+        </div>
+
+        <input
+          id="guard-lookup-input"
+          type="text"
+          inputmode="numeric"
+          placeholder="Punch 6-digit PIN to auto-verify"
+          oninput="handleGuardInputChange()"
+        />
+
+        <div id="guard-result" class="status-banner hidden"></div>
+
+        <div class="row-between" style="gap: 8px; margin-top: 10px;">
+          <button class="btn-primary" onclick="verifyPass(false)">Verify Code</button>
+          <button id="admit-car-btn" class="btn-secondary hidden" onclick="verifyPass(true)">+1 Car / Admit</button>
+        </div>
+
+        <div id="guard-keypad" class="keypad">
+          <button class="key-btn" onclick="pressKey('1')">1</button>
+          <button class="key-btn" onclick="pressKey('2')">2</button>
+          <button class="key-btn" onclick="pressKey('3')">3</button>
+          <button class="key-btn" onclick="pressKey('4')">4</button>
+          <button class="key-btn" onclick="pressKey('5')">5</button>
+          <button class="key-btn" onclick="pressKey('6')">6</button>
+          <button class="key-btn" onclick="pressKey('7')">7</button>
+          <button class="key-btn" onclick="pressKey('8')">8</button>
+          <button class="key-btn" onclick="pressKey('9')">9</button>
+          <button class="key-btn" onclick="clearKey()">CLR</button>
+          <button class="key-btn" onclick="pressKey('0')">0</button>
+          <button class="key-btn" onclick="backspaceKey()">⌫</button>
+        </div>
+      </div>
+
+      <div id="guard-passes-panel" class="card hidden">
+        <h2 class="card-title">Active Passes (Guard Revoke)</h2>
+        <div id="guard-passes-list"></div>
+      </div>
+
+      <div id="guard-log-panel" class="card hidden">
+        <h2 class="card-title">Today's Gate Check-Ins</h2>
+        <div id="guard-log-list"></div>
+      </div>
+    </section>
+
+    <!-- FULL ADMIN PORTAL -->
+    <section id="admin-view" class="hidden">
+      <div class="tabs">
+        <button id="admin-tab-accounts" class="tab-btn active" onclick="switchAdminTab('accounts')">Accounts</button>
+        <button id="admin-tab-units" class="tab-btn" onclick="switchAdminTab('units')">Units (1–40)</button>
+        <button id="admin-tab-logbook" class="tab-btn" onclick="switchAdminTab('logbook')">Full Logbook</button>
+      </div>
+
+      <div id="admin-accounts-panel" class="card">
+        <h2 class="card-title">Create Resident or Guard Account</h2>
+
+        <label for="new-acc-name">Full / Guard Name</label>
+        <input id="new-acc-name" type="text" placeholder="Name" />
+
+        <label for="new-acc-email">Email</label>
+        <input id="new-acc-email" type="email" placeholder="unit03@widcombe.com" />
+
+        <label for="new-acc-password">Password</label>
+        <input id="new-acc-password" type="text" placeholder="1234" />
+
+        <label for="new-acc-role">Role</label>
+        <select id="new-acc-role" onchange="toggleAdminUnitField()">
+          <option value="resident">Resident</option>
+          <option value="guard">Gate Guard</option>
+        </select>
+
+        <div id="admin-unit-wrap">
+          <label for="new-acc-unit">Assigned Unit (1–40)</label>
+          <input id="new-acc-unit" type="number" min="1" max="40" value="3" />
+        </div>
+
+        <button class="btn-primary" onclick="createAccount()">Save Account</button>
+        <div id="admin-acc-msg" class="muted" style="margin-top: 8px;"></div>
+
+        <h3 class="card-title" style="margin-top: 18px;">ACCOUNTS</h3>
+        <div id="admin-accounts-list"></div>
+      </div>
+
+      <div id="admin-units-panel" class="card hidden">
+        <h2 class="card-title">Widcombe Units (1–40)</h2>
+        <div id="units-grid" class="unit-grid"></div>
+      </div>
+
+      <div id="admin-logbook-panel" class="card hidden">
+        <h2 class="card-title">Full Gate Logbook</h2>
+        <input id="log-search" type="text" placeholder="Search unit, guest, plate, or PIN..." oninput="renderAdminLogbook()" />
+        <div id="admin-logbook-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function setupWidcombeIcon() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+        <rect width="192" height="192" rx="42" fill="#000000"/>
+        <rect x="6" y="6" width="180" height="180" rx="38" fill="none" stroke="#262b34" stroke-width="4"/>
+        <path d="M26 44L58 148H79L96 89L113 148H134L166 44H142L122 116L105 57H87L70 116L50 44H26Z" fill="#FFFFFF"/>
+      </svg>`;
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      document.getElementById("favicon-link").href = url;
+      document.getElementById("apple-icon-link").href = url;
+    })();
+
+    const STORAGE_KEY = "widcombe_gate_v4";
+
+    function defaultState() {
+      const now = Date.now();
+      return {
+        session: null,
+        pendingPasswordResetEmail: null,
+        plateMode: false,
+        lastVerifiedPin: null,
+        lastVerifiedAt: 0,
+        users: [
+          {
+            name: "Estate Admin",
+            email: "admin@widcombe.com",
+            password: "TEMP-W2026",
+            mustChangePassword: true,
+            role: "admin",
+            unit: null
+          },
+          {
+            name: "Unit 14 Resident",
+            email: "unit14@widcombe.com",
+            password: "1234",
+            mustChangePassword: false,
+            role: "resident",
+            unit: 14
+          },
+          {
+            name: "Gate Guard",
+            email: "guard@widcombe.com",
+            password: "1234",
+            mustChangePassword: false,
+            role: "guard",
+            unit: null
+          }
+        ],
+        passes: [
+          {
+            pin: "482910",
+            type: "single",
+            unit: 14,
+            visitorName: "Marcus Brown",
+            plate: "4521 JK",
+            expiryRule: "24h",
+            expiresAt: now + 24 * 60 * 60 * 1000,
+            maxGuests: 1,
+            checkedInCount: 0,
+            status: "active",
+            createdAt: now
+          },
+          {
+            pin: "739104",
+            type: "event",
+            unit: 14,
+            visitorName: "Estate Gathering",
+            plate: "",
+            expiryRule: "12h",
+            expiresAt: now + 12 * 60 * 60 * 1000,
+            maxGuests: 50,
+            checkedInCount: 0,
+            status: "active",
+            createdAt: now
+          }
+        ],
+        logs: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = defaultState();
+          saveState(seed);
+          return seed;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState(nextState) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+    }
+
+    let state = loadState();
+
+    function showView(viewId) {
+      ["auth-view", "force-password-view", "resident-view", "guard-view", "admin-view"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("logout-btn").classList.toggle("hidden", viewId === "auth-view");
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("auth-tab-signin").classList.toggle("active", tab === "signin");
+      document.getElementById("auth-tab-resident").classList.toggle("active", tab === "resident");
+      document.getElementById("auth-tab-guard").classList.toggle("active", tab === "guard");
+
+      document.getElementById("signin-panel").classList.toggle("hidden", tab !== "signin");
+      document.getElementById("signup-resident-panel").classList.toggle("hidden", tab !== "resident");
+      document.getElementById("signup-guard-panel").classList.toggle("hidden", tab !== "guard");
+    }
+
+    function routeSession() {
+      if (state.pendingPasswordResetEmail) {
+        document.getElementById("header-role-sub").textContent = "Password Setup Required";
+        showView("force-password-view");
+        return;
+      }
+
+      const s = state.session;
+      if (!s) {
+        document.getElementById("header-role-sub").textContent = "Visitor & Event Pass System";
+        showView("auth-view");
+        return;
+      }
+
+      if (s.role === "resident") {
+        document.getElementById("header-role-sub").textContent = `Resident • Unit ${s.unit}`;
+        document.getElementById("resident-unit-pill").textContent = `Unit ${s.unit}`;
+        showView("resident-view");
+        switchResidentTab("create");
+        renderResidentPasses();
+      } else if (s.role === "guard") {
+        document.getElementById("header-role-sub").textContent = "Gate Guard Terminal";
+        showView("guard-view");
+        switchGuardTab("terminal");
+        applyPlateModeUI();
+        renderGuardPasses();
+        renderGuardLog();
+      } else if (s.role === "admin") {
+        document.getElementById("header-role-sub").textContent = "Estate Admin Portal";
+        showView("admin-view");
+        switchAdminTab("accounts");
+        renderAdminAccounts();
+        renderAdminUnits();
+        renderAdminLogbook();
+      }
+    }
+
+    function handleLogin() {
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+      const errEl = document.getElementById("login-error");
+      errEl.classList.add("hidden");
+
+      const found = state.users.find(
+        (u) => u.email.toLowerCase() === email && u.password === password
+      );
+
+      if (!found) {
+        errEl.textContent = "Invalid email or password.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (found.mustChangePassword) {
+        state.pendingPasswordResetEmail = found.email;
+        saveState(state);
+        routeSession();
+        return;
+      }
+
+      state.session = { email: found.email, role: found.role, unit: found.unit, name: found.name };
+      saveState(state);
+      routeSession();
+    }
+
+    function completeOneTimePasswordChange() {
+      const p1 = document.getElementById("new-admin-pass").value;
+      const p2 = document.getElementById("confirm-admin-pass").value;
+      const errEl = document.getElementById("pw-change-error");
+
+      if (!p1 || p1.length < 4) {
+        errEl.textContent = "Choose a new password with at least 4 characters.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (p1 !== p2) {
+        errEl.textContent = "Passwords do not match.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const user = state.users.find(
+        (u) => u.email.toLowerCase() === (state.pendingPasswordResetEmail || "").toLowerCase()
+      );
+      if (user) {
+        user.password = p1;
+        user.mustChangePassword = false;
+        state.session = { email: user.email, role: user.role, unit: user.unit, name: user.name };
+      }
+      state.pendingPasswordResetEmail = null;
+      saveState(state);
+      routeSession();
+    }
+
+    function registerResident() {
+      const name = document.getElementById("res-name").value.trim() || "Resident";
+      const unit = Math.min(40, Math.max(1, parseInt(document.getElementById("res-unit").value, 10) || 1));
+      const email = document.getElementById("res-email").value.trim().toLowerCase();
+      const password = document.getElementById("res-password").value;
+      const msgEl = document.getElementById("res-signup-msg");
+
+      if (!email || !password || password.length < 4) {
+        msgEl.className = "status-banner status-denied";
+        msgEl.textContent = "Enter a valid email and password (min 4 characters).";
+        msgEl.classList.remove("hidden");
+        return;
+      }
+
+      state.users = state.users.filter((u) => u.email.toLowerCase() !== email);
+      state.users.push({
+        name,
+        email,
+        password,
+        mustChangePassword: false,
+        role: "resident",
+        unit
+      });
+      state.session = { email, role: "resident", unit, name };
+      saveState(state);
+      routeSession();
+    }
+
+    function registerGuard() {
+      const name = document.getElementById("grd-name").value.trim() || "Guard";
+      const email = document.getElementById("grd-email").value.trim().toLowerCase();
+      const password = document.getElementById("grd-password").value;
+      const msgEl = document.getElementById("grd-signup-msg");
+
+      if (!email || !password || password.length < 4) {
+        msgEl.className = "status-banner status-denied";
+        msgEl.textContent = "Enter a valid email and password (min 4 characters).";
+        msgEl.classList.remove("hidden");
+        return;
+      }
+
+      state.users = state.users.filter((u) => u.email.toLowerCase() !== email);
+      state.users.push({
+        name,
+        email,
+        password,
+        mustChangePassword: false,
+        role: "guard",
+        unit: null
+      });
+      state.session = { email, role: "guard", unit: null, name };
+      saveState(state);
+      routeSession();
+    }
+
+    function demoLogin(role, unit) {
+      state.pendingPasswordResetEmail = null;
+      state.session = {
+        email: role === "resident" ? `unit${unit}@widcombe.com` : `${role}@widcombe.com`,
+        role,
+        unit
+      };
+      saveState(state);
+      routeSession();
+    }
+
+    function logout() {
+      state.session = null;
+      state.pendingPasswordResetEmail = null;
+      saveState(state);
+      routeSession();
+    }
+
+    // --- RESIDENT (No Revoke Button) ---
+    function switchResidentTab(tab) {
+      document.getElementById("res-tab-create").classList.toggle("active", tab === "create");
+      document.getElementById("res-tab-passes").classList.toggle("active", tab === "passes");
+      document.getElementById("resident-create-panel").classList.toggle("hidden", tab !== "create");
+      document.getElementById("resident-passes-panel").classList.toggle("hidden", tab !== "passes");
+      if (tab === "passes") renderResidentPasses();
+    }
+
+    function togglePassFields() {
+      const isEvent = document.getElementById("pass-type").value === "event";
+      document.getElementById("single-pass-fields").classList.toggle("hidden", isEvent);
+      document.getElementById("event-pass-fields").classList.toggle("hidden", !isEvent);
+    }
+
+    function generateUniquePin() {
+      const existing = new Set(state.passes.map((p) => p.pin));
+      let pin = "";
+      do {
+        pin = String(Math.floor(100000 + Math.random() * 900000));
+      } while (existing.has(pin));
+      return pin;
+    }
+
+    function createPass() {
+      if (!state.session || state.session.role !== "resident") return;
+      const type = document.getElementById("pass-type").value;
+      const unit = state.session.unit;
+      const pin = generateUniquePin();
+      const now = Date.now();
+      const createdCard = document.getElementById("pass-created-card");
+
+      let newPass;
+      if (type === "single") {
+        const visitorName = document.getElementById("visitor-name").value.trim() || "Guest";
+        const plate = document.getElementById("visitor-plate").value.trim().toUpperCase() || "N/A";
+        const expiryRule = document.getElementById("expiry-window").value;
+        const hoursMap = { "4h": 4, "24h": 24, "single_entry": 24 };
+        newPass = {
+          pin,
+          type: "single",
+          unit,
+          visitorName,
+          plate,
+          expiryRule,
+          expiresAt: now + hoursMap[expiryRule] * 60 * 60 * 1000,
+          maxGuests: 1,
+          checkedInCount: 0,
+          status: "active",
+          createdAt: now
+        };
+      } else {
+        const eventName = document.getElementById("event-name").value.trim() || "Unit Event";
+        const rawCap = parseInt(document.getElementById("guest-cap").value, 10) || 50;
+        const maxGuests = Math.min(50, Math.max(1, rawCap));
+        const hours = parseInt(document.getElementById("event-expiry-hours").value, 10) || 12;
+        newPass = {
+          pin,
+          type: "event",
+          unit,
+          visitorName: eventName,
+          plate: "",
+          expiryRule: `${hours}h`,
+          expiresAt: now + hours * 60 * 60 * 1000,
+          maxGuests,
+          checkedInCount: 0,
+          status: "active",
+          createdAt: now
+        };
+      }
+
+      state.passes.unshift(newPass);
+      saveState(state);
+
+      const waText = encodeURIComponent(
+        `Widcombe Gate Pass\nUnit: ${unit}\nPass: ${newPass.visitorName}\nPIN: ${pin}`
+      );
+
+      createdCard.innerHTML = `
+        <div><strong>Pass Created</strong> • Unit ${unit}</div>
+        <div class="pin-display">${pin}</div>
+        <div class="muted">${newPass.visitorName} ${newPass.plate ? "• " + newPass.plate : "• Cap: " + newPass.maxGuests}</div>
+        <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" style="display:block; text-decoration:none;">
+          <button type="button" class="btn-whatsapp">Share via WhatsApp</button>
+        </a>
+      `;
+      createdCard.classList.remove("hidden");
+      renderResidentPasses();
+    }
+
+    function renderResidentPasses() {
+      const unit = state.session?.unit;
+      const listEl = document.getElementById("resident-passes-list");
+      const mine = state.passes.filter((p) => p.unit === unit);
+
+      if (!mine.length) {
+        listEl.innerHTML = `<div class="muted">No passes created for Unit ${unit} yet.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = mine
+        .map((p) => {
+          const capText = p.type === "event" ? `Guests: ${p.checkedInCount}/${p.maxGuests}` : `Plate: ${p.plate}`;
+          return `
+            <div class="list-item">
+              <div class="row-between">
+                <strong>PIN: ${p.pin}</strong>
+                <span class="pill">${p.status.toUpperCase()}</span>
+              </div>
+              <div style="margin-top:6px;">${p.visitorName} <span class="muted">(${p.type})</span></div>
+              <div class="muted" style="margin-top:4px;">${capText}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // --- GUARD (Auto-Flash Green/Red + Guard Revoke) ---
+    function switchGuardTab(tab) {
+      document.getElementById("guard-tab-terminal").classList.toggle("active", tab === "terminal");
+      document.getElementById("guard-tab-passes").classList.toggle("active", tab === "passes");
+      document.getElementById("guard-tab-log").classList.toggle("active", tab === "log");
+
+      document.getElementById("guard-terminal-panel").classList.toggle("hidden", tab !== "terminal");
+      document.getElementById("guard-passes-panel").classList.toggle("hidden", tab !== "passes");
+      document.getElementById("guard-log-panel").classList.toggle("hidden", tab !== "log");
+
+      if (tab === "passes") renderGuardPasses();
+      if (tab === "log") renderGuardLog();
+    }
+
+    function togglePlateMode() {
+      state.plateMode = !state.plateMode;
+      saveState(state);
+      applyPlateModeUI();
+    }
+
+    function applyPlateModeUI() {
+      const input = document.getElementById("guard-lookup-input");
+      const keypad = document.getElementById("guard-keypad");
+      const btn = document.getElementById("plate-mode-btn");
+      const admitCarBtn = document.getElementById("admit-car-btn");
+
+      if (state.plateMode) {
+        input.inputMode = "text";
+        input.placeholder = "Type plate or PIN, then tap Verify";
+        keypad.classList.add("hidden");
+        admitCarBtn.classList.remove("hidden");
+        btn.textContent = "Keypad Mode";
+      } else {
+        input.inputMode = "numeric";
+        input.placeholder = "Punch 6-digit PIN to auto-verify";
+        keypad.classList.remove("hidden");
+        admitCarBtn.classList.add("hidden");
+        btn.textContent = "Plate / Text Mode";
+      }
+    }
+
+    function handleGuardInputChange() {
+      const input = document.getElementById("guard-lookup-input");
+      const val = input.value.trim();
+      if (!state.plateMode && val.length === 6) {
+        verifyPass(false);
+      }
+    }
+
+    function pressKey(digit) {
+      const input = document.getElementById("guard-lookup-input");
+      if (input.value.length < 6) {
+        input.value += digit;
+        if (!state.plateMode && input.value.length === 6) {
+          verifyPass(false);
+        }
+      }
+    }
+
+    function clearKey() {
+      document.getElementById("guard-lookup-input").value = "";
+      document.getElementById("guard-result").classList.add("hidden");
+    }
+
+    function backspaceKey() {
+      const input = document.getElementById("guard-lookup-input");
+      input.value = input.value.slice(0, -1);
+    }
+
+    function verifyPass(isCarAdmit) {
+      const rawQuery = document.getElementById("guard-lookup-input").value.trim().toUpperCase();
+      const now = Date.now();
+
+      const match = state.passes.find(
+        (p) =>
+          p.pin.trim().toUpperCase() === rawQuery ||
+          (p.plate && p.plate.trim().toUpperCase() === rawQuery)
+      );
+
+      if (!match) {
+        showGuardResult(false, "INVALID CODE", `No pass found for "${rawQuery || "empty"}".`);
+        return;
+      }
+
+      if (match.status !== "active") {
+        showGuardResult(false, "DENIED • INACTIVE", `Pass ${match.pin} is ${match.status}.`);
+        return;
+      }
+
+      if (now > match.expiresAt) {
+        match.status = "expired";
+        saveState(state);
+        showGuardResult(false, "DENIED • EXPIRED", `Pass ${match.pin} has expired.`);
+        return;
+      }
+
+      const isDoubleTap =
+        state.lastVerifiedPin === match.pin && now - (state.lastVerifiedAt || 0) < 4000;
+
+      if (!isDoubleTap) {
+        if (match.type === "event") {
+          if (match.checkedInCount >= match.maxGuests) {
+            showGuardResult(
+              false,
+              "DENIED • CAP REACHED",
+              `${match.visitorName}: ${match.checkedInCount} / ${match.maxGuests} guests already checked in.`
+            );
+            return;
+          }
+          match.checkedInCount += 1;
+          if (match.checkedInCount >= match.maxGuests) {
+            match.status = "full";
+          }
+        } else {
+          if (match.expiryRule === "single_entry") {
+            match.status = "used";
+          }
+          match.checkedInCount += 1;
+        }
+
+        state.logs.unshift({
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          unit: match.unit,
+          guest: match.visitorName,
+          plate: match.plate || (isCarAdmit ? "+1 Car" : "Event Guest"),
+          pin: match.pin,
+          passType: match.type
+        });
+
+        state.lastVerifiedPin = match.pin;
+        state.lastVerifiedAt = now;
+        saveState(state);
+        renderGuardPasses();
+        renderGuardLog();
+      }
+
+      const counterLine =
+        match.type === "event"
+          ? `<div style="margin-top:6px;"><strong>${match.checkedInCount} / ${match.maxGuests} Guests Checked In</strong></div>`
+          : "";
+
+      showGuardResult(
+        true,
+        "VERIFIED • APPROVED",
+        `Unit ${match.unit} • ${match.visitorName} (${match.passType.toUpperCase()})${counterLine}`
+      );
+    }
+
+    function guardRevokePass(pin) {
+      if (!state.session || !["guard", "admin"].includes(state.session.role)) return;
+      const target = state.passes.find((p) => p.pin === pin);
+      if (target) {
+        target.status = "revoked";
+        saveState(state);
+        renderGuardPasses();
+      }
+    }
+
+    function renderGuardPasses() {
+      const el = document.getElementById("guard-passes-list");
+      if (!el) return;
+      if (!state.passes.length) {
+        el.innerHTML = `<div class="muted">No passes in system.</div>`;
+        return;
+      }
+      el.innerHTML = state.passes
+        .map((p) => {
+          const info = p.type === "event" ? `Guests: ${p.checkedInCount}/${p.maxGuests}` : `Plate: ${p.plate}`;
+          return `
+            <div class="list-item">
+              <div class="row-between">
+                <strong>PIN ${p.pin} • Unit ${p.unit}</strong>
+                <span class="pill">${p.status.toUpperCase()}</span>
+              </div>
+              <div style="margin-top:6px;">${p.visitorName} <span class="muted">(${info})</span></div>
+              ${
+                p.status === "active"
+                  ? `<button class="btn-danger btn-small" style="margin-top:8px;" onclick="guardRevokePass('${p.pin}')">Revoke Pass</button>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function showGuardResult(approved, title, detail) {
+      const el = document.getElementById("guard-result");
+      el.classList.remove("hidden", "status-approved", "status-denied");
+      void el.offsetWidth; // Restart flash animation on repeat checks
+      el.classList.add(approved ? "status-approved" : "status-denied");
+      el.innerHTML = `<div style="font-size:1.2rem; font-weight:800;">${title}</div><div style="margin-top:4px;">${detail}</div>`;
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderGuardLog() {
+      const el = document.getElementById("guard-log-list");
+      if (!state.logs.length) {
+        el.innerHTML = `<div class="muted">No check-ins recorded yet.</div>`;
+        return;
+      }
+      el.innerHTML = state.logs
+        .map(
+          (l) => `
+          <div class="list-item">
+            <div class="row-between">
+              <strong>Unit ${l.unit} • ${l.guest}</strong>
+              <span class="muted">${l.time}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">PIN ${l.pin} • ${l.plate}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // --- ADMIN ---
+    function switchAdminTab(tab) {
+      ["accounts", "units", "logbook"].forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle("active", t === tab);
+        document.getElementById(`admin-${t}-panel`).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "accounts") renderAdminAccounts();
+      if (tab === "units") renderAdminUnits();
+      if (tab === "logbook") renderAdminLogbook();
+    }
+
+    function toggleAdminUnitField() {
+      const isResident = document.getElementById("new-acc-role").value === "resident";
+      document.getElementById("admin-unit-wrap").classList.toggle("hidden", !isResident);
+    }
+
+    function createAccount() {
+      const name = document.getElementById("new-acc-name").value.trim() || "Member";
+      const email = document.getElementById("new-acc-email").value.trim().toLowerCase();
+      const password = document.getElementById("new-acc-password").value.trim() || "1234";
+      const role = document.getElementById("new-acc-role").value;
+      const unit = role === "resident" ? Math.min(40, Math.max(1, parseInt(document.getElementById("new-acc-unit").value, 10) || 1)) : null;
+      const msgEl = document.getElementById("admin-acc-msg");
+
+      if (!email) {
+        msgEl.textContent = "Please enter an email address.";
+        return;
+      }
+
+      state.users = state.users.filter((u) => u.email.toLowerCase() !== email);
+      state.users.push({ name, email, password, mustChangePassword: false, role, unit });
+      saveState(state);
+
+      msgEl.textContent = `Saved ${role} account (${email}).`;
+      document.getElementById("new-acc-email").value = "";
+      renderAdminAccounts();
+      renderAdminUnits();
+    }
+
+    function deleteAccount(email) {
+      state.users = state.users.filter((u) => u.email !== email);
+      saveState(state);
+      renderAdminAccounts();
+      renderAdminUnits();
+    }
+
+    function renderAdminAccounts() {
+      const el = document.getElementById("admin-accounts-list");
+      el.innerHTML = state.users
+        .map(
+          (u) => `
+          <div class="list-item row-between">
+            <div>
+              <div><strong>${u.name || u.email}</strong> <span class="pill">${u.role}</span></div>
+              <div class="muted" style="margin-top:4px;">${u.email} ${u.unit ? "• Unit " + u.unit : ""}</div>
+            </div>
+            ${
+              u.role !== "admin"
+                ? `<button class="btn-danger btn-small" onclick="deleteAccount('${u.email}')">Delete</button>`
+                : ""
+            }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAdminUnits() {
+      const grid = document.getElementById("units-grid");
+      let html = "";
+      for (let i = 1; i <= 40; i++) {
+        const activeCount = state.passes.filter((p) => p.unit === i && p.status === "active").length;
+        html += `
+          <div class="unit-box">
+            <div><strong>U-${String(i).padStart(2, "0")}</strong></div>
+            <div class="muted">${activeCount} pass${activeCount === 1 ? "" : "es"}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderAdminLogbook() {
+      const q = (document.getElementById("log-search")?.value || "").trim().toLowerCase();
+      const el = document.getElementById("admin-logbook-list");
+      const filtered = state.logs.filter(
+        (l) =>
+          !q ||
+          String(l.unit).includes(q) ||
+          l.guest.toLowerCase().includes(q) ||
+          l.plate.toLowerCase().includes(q) ||
+          l.pin.includes(q)
+      );
+
+      if (!filtered.length) {
+        el.innerHTML = `<div class="muted">No matching gate log entries.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered
+        .map(
+          (l) => `
+          <div class="list-item">
+            <div class="row-between">
+              <strong>Unit ${l.unit} • ${l.guest}</strong>
+              <span class="muted">${l.time}</span>
+            </div>
+            <div class="muted" style="margin-top:4px;">PIN ${l.pin} • ${l.plate} • ${l.passType}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    routeSession();
+  </script>
+</body>
+</html>
